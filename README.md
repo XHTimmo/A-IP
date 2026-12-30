@@ -25,6 +25,16 @@ make gate                      # 缺证据或仍有阻断项时返回非零
 
 验收命令直接读取指定子库，按本次被测版本记录证据。新克隆没有授权环境中的原始失配、后仿和物理检查记录，需按子项目说明重建。公开看板为固定版本的快照。
 
+## 电源管理子系统
+
+[ICS55 PMU](ics55_pmu/README.md) 在常开域启动 BGR、VREF、PVD 和 LDO，联合 POR 及快欠压检测器控制复位与隔离。支持 RUN、SLEEP、STOP、STANDBY。已检查 [7 个 RTL 与 ngspice 反馈场景](ics55_pmu/reports/cosim.csv)，包括预偏置、过载、非单调上电和掉电重启。需要独立 AON 监控、时钟、跨域接口及大栅极驱动。新增电路未完成物理签核，[系统放行仍阻断](ics55_validation/reports/pmu.json)。
+
+```sh
+make pmu-test   # 无 PDK，运行 RTL 和综合后回放
+make pmu-audit  # 需要本地 PMU 原始仿真记录
+make pmu-gate   # 存在系统阻断时返回非零
+```
+
 ## 模拟基础单元库
 
 [ICS55 AnalogLib](ics55_analoglib/README.md) 提供 12 个参数化基础单元、SPICE 和 Xschem 视图、直流表征与 gm/Id 尺寸初选。先查[单元目录](ics55_analoglib/views/cells.json)，再用[五管 OTA 组合示例](ics55_analoglib/ota_demo.cir)了解连接方式。基础库还提供组合网表、参数化版图和 RC 提取工具。完整应用见 [Bandgap 设计与验证](ics55_bgr/README.md)。
@@ -69,7 +79,7 @@ make check
 
 ## 许可证
 
-主库、Validation、AnalogLib、BGR、VREF、IREF、OTA、LDO、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+主库、Validation、AnalogLib、PMU、BGR、VREF、IREF、OTA、LDO、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
 
 ## 新增与升级 IP
 

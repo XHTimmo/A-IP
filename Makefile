@@ -26,7 +26,11 @@ ifneq ($(filter reference-chain reference-chain-pex,$(MAKECMDGOALS)),)
 NGSPICE ?= ngspice
 endif
 
-.PHONY: validation-test smoke validate regression replay audit dashboard gate mutation-test qualify history
+.PHONY: validation-test smoke validate regression replay audit dashboard gate mutation-test qualify history pmu-test pmu-audit pmu-gate
+pmu-test:
+	$(MAKE) -C ics55_pmu test
+pmu-audit pmu-gate:
+	$(MAKE) -C $(VALIDATION) $@
 validation-test:
 	$(MAKE) -C $(VALIDATION) test
 smoke validate regression audit dashboard gate mutation-test qualify history:
