@@ -4,7 +4,7 @@
 
 ## 第一阶段目标
 
-覆盖 **CH32V103 全部公开的模拟与混合信号功能**。以 CH32V103R8T6 为完整配置，兼顾 48 脚型号。详见[覆盖矩阵、工艺差距与验收计划](docs/phase1-ch32v103.md)。首批工作是核实宽压器件和 PAD 能力，开发内部基准与可编程电压监测器，复测现有 POR 的快速欠压响应。
+覆盖 **CH32V103 全部公开的模拟与混合信号功能**。以 CH32V103R8T6 为完整配置，兼顾 48 脚型号。详见[覆盖矩阵、工艺差距与验收计划](docs/phase1-ch32v103.md)。目前已完成 [BGR、VREF 与 IREF 的联合仿真](docs/reference-chain.md)。后续工作包括宽压器件与 PAD 核查、PVD、ADC 采样建立及 POR 快速欠压复测。
 
 ## 模拟基础单元库
 
@@ -21,10 +21,12 @@ make -C ics55_ecos_analoglib verify
 | 工程 | 用途与接口 | 当前评估边界 |
 | --- | --- | --- |
 | [Bandgap](ics55_ecos_bgr/README.md) | 3.0–3.6 V 供电，1.2 V 常开参考源，5 bit 静态修调 | 0.1.0 工程版，已做五角后仿。上电需保护后级，9 条 PNP ERC 待复核 |
+| [VREF](ics55_ecos_vref/README.md) | 1.2 V 参考缓冲，外部使能，0–50 µA 负载测试 | 0.1.0 工程版，已测 2/10 pF，待验证 ADC 采样电容 |
+| [IREF](ics55_ecos_iref/README.md) | 10 µA 高侧电流源，独立 5 bit 修调 | 0.1.0 工程版，使能瞬间可达 21.41 µA |
 | [POR/BOR](ics55_ecos_por/README.md) | 1.2 V Core 和 3.3 V IO 双电源监测，低有效复位，可选同步释放 | P2 工程预览，快速欠压测试有越界样本 |
 | [TouchKey](ics55_ecos_touchkey/README.md) | 单通道电容触摸，双档充电计时，32 位 APB | B7 工程预览，带 PAD 版本仍有 DRC 和 LVS 问题 |
 
-以上工程均未完成流片签核。使用与分发范围见 [BGR 声明](ics55_ecos_bgr/NOTICE.md)、[POR 声明](ics55_ecos_por/NOTICE.md) 和 [TouchKey 声明](ics55_ecos_touchkey/NOTICE.md)。
+以上工程均未完成流片签核。使用与分发范围见 [BGR 声明](ics55_ecos_bgr/NOTICE.md)、[VREF 声明](ics55_ecos_vref/NOTICE.md)、[IREF 声明](ics55_ecos_iref/NOTICE.md)、[POR 声明](ics55_ecos_por/NOTICE.md) 和 [TouchKey 声明](ics55_ecos_touchkey/NOTICE.md)。
 
 ## 使用
 
@@ -44,7 +46,7 @@ make check
 
 ## 许可证
 
-主库、AnalogLib、BGR、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+主库、AnalogLib、BGR、VREF、IREF、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
 
 ## 新增与升级 IP
 

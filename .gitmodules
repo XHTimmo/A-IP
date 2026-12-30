@@ -10,3 +10,9 @@
 [submodule "ics55_ecos_bgr"]
 	path = ics55_ecos_bgr
 	url = ../ics55_ecos_bgr.git
+[submodule "ics55_ecos_vref"]
+	path = ics55_ecos_vref
+	url = ../ics55_ecos_vref.git
+[submodule "ics55_ecos_iref"]
+	path = ics55_ecos_iref
+	url = ../ics55_ecos_iref.git

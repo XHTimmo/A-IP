@@ -19,3 +19,13 @@ check:
 
 test: check
 	@set -e; for ip in $(IPS); do $(MAKE) -C "$$ip" test; done
+
+ifneq ($(filter reference-chain reference-chain-pex,$(MAKECMDGOALS)),)
+-include ics55_ecos_bgr/local.mk
+NGSPICE ?= ngspice
+endif
+
+.PHONY: reference-chain reference-chain-pex
+reference-chain reference-chain-pex: check
+	@test -f "$(MODEL)" || { echo '请配置 ics55_ecos_bgr/local.mk 的 MODEL'; exit 1; }
+	MODEL="$(MODEL)" NGSPICE="$(NGSPICE)" PYTHONPATH="$(CURDIR)/ics55_ecos_bgr:$(CURDIR)/ics55_ecos_analoglib:$(PYTHONPATH)" python3 tools/reference_chain.py $(if $(filter reference-chain-pex,$@),--pex)
