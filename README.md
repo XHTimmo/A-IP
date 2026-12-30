@@ -8,7 +8,7 @@
 
 ## 独立工程验收
 
-[ICS55 Validation](ics55_validation/README.md) 独立运行 BGR、CMP、PVD 和两级 OTA 前仿并复算本地证据。四项电气检查均通过。CMP 和 OTA 通过本轮工程门槛，BGR 和 PVD 分别有 9 条、23 条未关闭的 ERC 提示。详见[看板数据](ics55_validation/reports/dashboard.json)及[故障注入结果](ics55_validation/reports/mutations.json)。
+[ICS55 Validation](ics55_validation/README.md) 独立运行 BGR、CMP、PVD、两级 OTA 和 LDO 前仿并复算本地证据。五项电气检查均通过。CMP 和 OTA 通过本轮工程门槛，BGR、PVD 和 LDO 分别有 9 条、23 条和 4 条未关闭的 ERC 提示。详见[看板数据](ics55_validation/reports/dashboard.json)及[故障注入结果](ics55_validation/reports/mutations.json)。
 
 ```sh
 make validation-test           # 平台离线自检
@@ -16,7 +16,8 @@ make validation-test           # 平台离线自检
 make smoke IP=cmp
 make validate IP=bgr JOBS=8
 make validate IP=ota JOBS=8
-make regression                # 四个 IP 的标准前仿
+make validate IP=ldo JOBS=8
+make regression                # 五个 IP 的标准前仿
 make mutation-test             # 临时网表故障注入
 make dashboard                 # 生成 ics55_validation/runs/dashboard.html
 make gate                      # 缺证据或仍有阻断项时返回非零
@@ -42,12 +43,13 @@ make -C ics55_analoglib verify
 | [VREF](ics55_vref/README.md) | 1.2 V 参考缓冲，外部使能，0–50 µA 负载测试 | 0.1.0 工程版，已测 2/10 pF，待验证 ADC 采样电容 |
 | [IREF](ics55_iref/README.md) | 10 µA 高侧电流源，独立 5 bit 修调 | 0.1.0 工程版，使能瞬间可达 21.41 µA |
 | [OTA](ics55_ota/README.md) | 五管对照与两级 Miller 补偿放大器，3.0–3.6 V | 0.1.0 工程版，两级已测 1/5/10 pF，接功率管须重新验证环路 |
+| [LDO](ics55_ldo/README.md) | 3.0–3.6 V 转 1.2 V，正常 10 mA、低功耗 100 µA，带 PG 和限流 | 0.1.0 预览，先建立 VREF。需片外 470/680 nF 与 4.7/5.6 Ω 串联支路。限流无热关断，4 条 ERC 待复核 |
 | [CMP](ics55_cmp/README.md) | 连续时间比较器，反馈迟滞可选，带使能 | 0.1.0 工程版，已测 0.6/1.0/1.4 V 共模与 100 fF 负载 |
 | [PVD](ics55_pvd/README.md) | 八档电压监测、双边沿 IRQ 与停钟唤醒请求 | 0.1.0 工程版，需独立供电和外部分压，默认 ERC 23 条提示 |
 | [POR/BOR](ics55_por/README.md) | 1.2 V Core 和 3.3 V IO 双电源监测，低有效复位，可选同步释放 | P2 工程预览，快速欠压测试有越界样本 |
 | [TouchKey](ics55_touchkey/README.md) | 单通道电容触摸，双档充电计时，32 位 APB | B7 工程预览，带 PAD 版本仍有 DRC 和 LVS 问题 |
 
-以上工程均未完成流片签核。使用与分发范围见 [BGR 声明](ics55_bgr/NOTICE.md)、[VREF 声明](ics55_vref/NOTICE.md)、[IREF 声明](ics55_iref/NOTICE.md)、[OTA 声明](ics55_ota/NOTICE.md)、[CMP 声明](ics55_cmp/NOTICE.md)、[PVD 声明](ics55_pvd/NOTICE.md)、[POR 声明](ics55_por/NOTICE.md) 和 [TouchKey 声明](ics55_touchkey/NOTICE.md)。
+以上工程均未完成流片签核。使用与分发范围见 [BGR 声明](ics55_bgr/NOTICE.md)、[VREF 声明](ics55_vref/NOTICE.md)、[IREF 声明](ics55_iref/NOTICE.md)、[OTA 声明](ics55_ota/NOTICE.md)、[LDO 声明](ics55_ldo/NOTICE.md)、[CMP 声明](ics55_cmp/NOTICE.md)、[PVD 声明](ics55_pvd/NOTICE.md)、[POR 声明](ics55_por/NOTICE.md) 和 [TouchKey 声明](ics55_touchkey/NOTICE.md)。
 
 ## 使用
 
@@ -67,7 +69,7 @@ make check
 
 ## 许可证
 
-主库、Validation、AnalogLib、BGR、VREF、IREF、OTA、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+主库、Validation、AnalogLib、BGR、VREF、IREF、OTA、LDO、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
 
 ## 新增与升级 IP
 

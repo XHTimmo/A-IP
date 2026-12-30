@@ -28,3 +28,6 @@
 [submodule "ics55_ota"]
 	path = ics55_ota
 	url = ../ics55_ota.git
+[submodule "ics55_ldo"]
+	path = ics55_ldo
+	url = ../ics55_ldo.git
