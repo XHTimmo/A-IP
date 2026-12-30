@@ -6,7 +6,17 @@
 
 覆盖 **CH32V103 全部公开的模拟与混合信号功能**。以 CH32V103R8T6 为完整配置，兼顾 48 脚型号。详见[覆盖矩阵、工艺差距与验收计划](docs/phase1-ch32v103.md)。首批工作是核实宽压器件和 PAD 能力，开发内部基准与可编程电压监测器，复测现有 POR 的快速欠压响应。
 
-## 已纳入的 IP
+## 模拟基础单元库
+
+[ICS55 AnalogLib](ics55_ecos_analoglib/README.md) 提供 12 个参数化基础单元、SPICE 和 Xschem 视图、直流表征与 gm/Id 尺寸初选。先查[单元目录](ics55_ecos_analoglib/views/cells.json)，再用[五管 OTA 组合示例](ics55_ecos_analoglib/ota_demo.cir)了解连接方式。基础单元按库管理，完整 Bandgap 等功能 IP 独立建仓。
+
+```sh
+make -C ics55_ecos_analoglib test
+# 按子库 local.mk.example 配置本地模型和工具后执行
+make -C ics55_ecos_analoglib verify
+```
+
+## 已纳入的功能 IP
 
 | 工程 | 用途与接口 | 当前评估边界 |
 | --- | --- | --- |
@@ -19,7 +29,7 @@
 
 在主仓库根目录执行 `make list` 查看提交。行首 `-` 表示未初始化，`+` 表示当前提交与索引不一致。新克隆用 `make init` 检出固定版本。已有开发分支时先检查本地状态，`make init` 可能切换子模块的 HEAD。
 
-三个仓库均公开。两个子模块使用相对地址，可以通过 HTTPS 匿名递归克隆。
+所有仓库均公开。子模块使用相对地址，可以通过 HTTPS 匿名递归克隆。
 
 ```sh
 git clone --recurse-submodules https://github.com/XHTimmo/A-IP.git
@@ -28,12 +38,12 @@ make check
 ```
 
 - `make check` 核对子模块的 HEAD 和主仓库索引，列出本地改动。允许存在开发中的文件。
-- `make test` 在当前工作树逐个运行数字回归，需要 GNU Make、Python 3.10+、Icarus Verilog、Yosys 和 C11 编译器。可单独运行 `make -C ics55_ecos_por test`。
+- `make test` 在当前工作树逐个运行基础库检查和数字回归，需要 GNU Make、Python 3.10+、Icarus Verilog、Yosys 和 C11 编译器。可单独运行 `make -C ics55_ecos_por test`。
 - 模拟和物理验证按各工程 `local.mk.example` 配置本地依赖。数字回归无法证明模拟指标、版图或签核结果。
 
 ## 许可证
 
-主库、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+主库、AnalogLib、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
 
 ## 新增与升级 IP
 

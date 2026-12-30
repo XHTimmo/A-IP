@@ -4,3 +4,6 @@
 [submodule "ics55_ecos_touchkey"]
 	path = ics55_ecos_touchkey
 	url = ../ics55_ecos_touchkey.git
+[submodule "ics55_ecos_analoglib"]
+	path = ics55_ecos_analoglib
+	url = ../ics55_ecos_analoglib.git
