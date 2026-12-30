@@ -1,27 +1,27 @@
-[submodule "ics55_ecos_por"]
-	path = ics55_ecos_por
-	url = ../ics55_ecos_por.git
-[submodule "ics55_ecos_touchkey"]
-	path = ics55_ecos_touchkey
-	url = ../ics55_ecos_touchkey.git
-[submodule "ics55_ecos_analoglib"]
-	path = ics55_ecos_analoglib
-	url = ../ics55_ecos_analoglib.git
-[submodule "ics55_ecos_bgr"]
-	path = ics55_ecos_bgr
-	url = ../ics55_ecos_bgr.git
-[submodule "ics55_ecos_vref"]
-	path = ics55_ecos_vref
-	url = ../ics55_ecos_vref.git
-[submodule "ics55_ecos_iref"]
-	path = ics55_ecos_iref
-	url = ../ics55_ecos_iref.git
-[submodule "ics55_ecos_cmp"]
-	path = ics55_ecos_cmp
-	url = ../ics55_ecos_cmp.git
-[submodule "ics55_ecos_pvd"]
-	path = ics55_ecos_pvd
-	url = ../ics55_ecos_pvd.git
-[submodule "ics55_ecos_validation"]
-	path = ics55_ecos_validation
-	url = ../ics55_ecos_validation.git
+[submodule "ics55_por"]
+	path = ics55_por
+	url = ../ics55_por.git
+[submodule "ics55_touchkey"]
+	path = ics55_touchkey
+	url = ../ics55_touchkey.git
+[submodule "ics55_analoglib"]
+	path = ics55_analoglib
+	url = ../ics55_analoglib.git
+[submodule "ics55_bgr"]
+	path = ics55_bgr
+	url = ../ics55_bgr.git
+[submodule "ics55_vref"]
+	path = ics55_vref
+	url = ../ics55_vref.git
+[submodule "ics55_iref"]
+	path = ics55_iref
+	url = ../ics55_iref.git
+[submodule "ics55_cmp"]
+	path = ics55_cmp
+	url = ../ics55_cmp.git
+[submodule "ics55_pvd"]
+	path = ics55_pvd
+	url = ../ics55_pvd.git
+[submodule "ics55_validation"]
+	path = ics55_validation
+	url = ../ics55_validation.git

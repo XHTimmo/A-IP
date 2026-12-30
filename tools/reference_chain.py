@@ -7,16 +7,16 @@ from pathlib import Path
 from sim import run
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'ics55_ecos_bgr/build/chain'
+OUT=ROOT/'ics55_bgr/build/chain'
 
 
 def table(ip):
-    with (ROOT/f'ics55_ecos_{ip}/reports/pvt.csv').open() as f:
+    with (ROOT/f'ics55_{ip}/reports/pvt.csv').open() as f:
         return {r.get('model',r.get('corner')):int(r['code']) for r in csv.DictReader(f)}
 
 
 def netlist(ip,view):
-    root=ROOT/f'ics55_ecos_{ip}'
+    root=ROOT/f'ics55_{ip}'
     if view=='schematic': return (root/f'views/ics55_{ip}.sp').read_text()
     return (root/'build/physical'/f'{view}.reduced.spice').read_text().replace('\\$','zz').replace('$','zz')
 

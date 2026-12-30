@@ -1,6 +1,6 @@
 # 参考源联测 · BGR / VREF / IREF
 
-[带隙核心](../ics55_ecos_bgr/README.md) 的 `vref` 同时接[电压缓冲器](../ics55_ecos_vref/README.md)和[电流基准](../ics55_ecos_iref/README.md)的高阻 `vin`。两路输出分别接电容与电流负载、电压钳位负载。共用 3.3 V 域和地。`en` 由外部电源控制逻辑提供，带隙核心常开。
+[带隙核心](../ics55_bgr/README.md) 的 `vref` 同时接[电压缓冲器](../ics55_vref/README.md)和[电流基准](../ics55_iref/README.md)的高阻 `vin`。两路输出分别接电容与电流负载、电压钳位负载。共用 3.3 V 域和地。`en` 由外部电源控制逻辑提供，带隙核心常开。
 
 ```text
                               ┌── VREF ── 1.2 V ── 10 pF + 0/50 µA
@@ -32,7 +32,7 @@ AVDD 在 10 µs 内从零升至目标，110–112 µs 使能，175–177 µs 关
 
 ## 复现
 
-从主库递归克隆。在 BGR、VREF 和 IREF 目录按各自的 `local.mk.example` 配置同一套社区工艺工具。主库的 `make test` 做离线检查，`make reference-chain` 重跑 5 组联合前仿。三个宏分别完成 `make pex` 后执行 `make reference-chain-pex` 运行全部 30 组。输出在 `ics55_ecos_bgr/build/chain/chain.csv`，不会改写公开汇总。
+从主库递归克隆。在 BGR、VREF 和 IREF 目录按各自的 `local.mk.example` 配置同一套社区工艺工具。主库的 `make test` 做离线检查，`make reference-chain` 重跑 5 组联合前仿。三个宏分别完成 `make pex` 后执行 `make reference-chain-pex` 运行全部 30 组。输出在 `ics55_bgr/build/chain/chain.csv`，不会改写公开汇总。
 
 VREF 和 IREF 各自的 `make verify` 另测以下项目。
 
@@ -40,4 +40,4 @@ VREF 和 IREF 各自的 `make verify` 另测以下项目。
 - 交流和瞬态取上表五种模型，每个模型测两档电压端点与 −40/27/125 °C。VREF 测 2/10 pF，交流另测 0/50 µA。IREF 的电流输出用理想电压源钳位。环路估算在高阻反馈栅极串联注入，未验证全部外部负载或多环路稳定性。
 - 每个新宏单独测 128 组 TT、3.3 V 的局部随机失配，使用逐实例 MOS 和电阻偏差，BGR 固定为 TT。未叠加上游随机失配、空间相关性及 MOM 失配。IREF 在每个样本独立标定。不能据此推断良率。
 - 每个新宏的五角后仿保持上游 BGR 为原理图级。验证完整和 1 ps 降阶网表的拓扑、三档电源下的 DC 差异，再用降阶网表做温扫和使能瞬态。干净目录重建后，两套 GDS 摘要一致，后仿数据有数值差异，IREF 温扫极值差小于 0.001 µA。
-- 仿真使用社区 ngspice 44.2 适配模型，存在部分模型参数忽略、KVSAT 限幅等告警。KPEX 对部分井、衬底端子缺少独立电阻节点。块级验证不覆盖封环、整片可靠性、ESD、IR/EM 或实硅。详见 [BGR 的验证限制](../ics55_ecos_bgr/VERIFICATION.md)。
+- 仿真使用社区 ngspice 44.2 适配模型，存在部分模型参数忽略、KVSAT 限幅等告警。KPEX 对部分井、衬底端子缺少独立电阻节点。块级验证不覆盖封环、整片可靠性、ESD、IR/EM 或实硅。详见 [BGR 的验证限制](../ics55_bgr/VERIFICATION.md)。
