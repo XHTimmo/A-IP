@@ -16,3 +16,9 @@
 [submodule "ics55_ecos_iref"]
 	path = ics55_ecos_iref
 	url = ../ics55_ecos_iref.git
+[submodule "ics55_ecos_cmp"]
+	path = ics55_ecos_cmp
+	url = ../ics55_ecos_cmp.git
+[submodule "ics55_ecos_pvd"]
+	path = ics55_ecos_pvd
+	url = ../ics55_ecos_pvd.git
