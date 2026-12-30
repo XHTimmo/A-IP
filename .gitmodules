@@ -25,3 +25,6 @@
 [submodule "ics55_validation"]
 	path = ics55_validation
 	url = ../ics55_validation.git
+[submodule "ics55_ota"]
+	path = ics55_ota
+	url = ../ics55_ota.git
