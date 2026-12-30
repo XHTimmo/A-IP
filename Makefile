@@ -1,3 +1,4 @@
+VALIDATION := ics55_ecos_validation
 IPS := $(shell git config -f .gitmodules --get-regexp '^submodule\..*\.path$$' | cut -d' ' -f2)
 
 .PHONY: list init check test
@@ -24,6 +25,14 @@ ifneq ($(filter reference-chain reference-chain-pex,$(MAKECMDGOALS)),)
 -include ics55_ecos_bgr/local.mk
 NGSPICE ?= ngspice
 endif
+
+.PHONY: validation-test smoke validate regression replay audit dashboard gate mutation-test qualify history
+validation-test:
+	$(MAKE) -C $(VALIDATION) test
+smoke validate regression audit dashboard gate mutation-test qualify history:
+	$(MAKE) -C $(VALIDATION) $@
+replay:
+	$(MAKE) -C $(VALIDATION) replay RUN="$(abspath $(RUN))"
 
 .PHONY: reference-chain reference-chain-pex
 reference-chain reference-chain-pex: check

@@ -22,3 +22,6 @@
 [submodule "ics55_ecos_pvd"]
 	path = ics55_ecos_pvd
 	url = ../ics55_ecos_pvd.git
+[submodule "ics55_ecos_validation"]
+	path = ics55_ecos_validation
+	url = ../ics55_ecos_validation.git

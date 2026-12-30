@@ -6,6 +6,23 @@
 
 覆盖 **CH32V103 全部公开的模拟与混合信号功能**。以 CH32V103R8T6 为完整配置，兼顾 48 脚型号。详见[覆盖矩阵、工艺差距与验收计划](docs/phase1-ch32v103.md)。目前已完成 [BGR、VREF 与 IREF 的联合仿真](docs/reference-chain.md)，并用带隙和电压缓冲器驱动 [PVD 八档门限联测](ics55_ecos_pvd/README.md)。后续工作包括片内宽压监测、PAD 核查、ADC 采样建立及 POR 快速欠压复测。
 
+## 独立工程验收
+
+[ICS55 Validation](ics55_ecos_validation/README.md) 独立运行 BGR、CMP、PVD 前仿并复算本地证据。首轮电气检查均通过。CMP 通过本轮工程门槛，BGR 和 PVD 分别有 9 条、23 条未关闭的 ERC 提示。详见[看板数据](ics55_ecos_validation/reports/dashboard.json)及[故障注入结果](ics55_ecos_validation/reports/mutations.json)。
+
+```sh
+make validation-test           # 平台离线自检
+# 按 ics55_ecos_validation/local.mk.example 配置本机模型和工具
+make smoke IP=cmp
+make validate IP=bgr JOBS=8
+make regression                # 三个 IP 的标准前仿
+make mutation-test             # 临时网表故障注入
+make dashboard                 # 生成 ics55_ecos_validation/runs/dashboard.html
+make gate                      # 缺证据或仍有阻断项时返回非零
+```
+
+验收命令直接读取指定子库，按本次被测版本记录证据。新克隆没有授权环境中的原始失配、后仿和物理检查记录，需按子项目说明重建。公开看板为固定版本的快照。
+
 ## 模拟基础单元库
 
 [ICS55 AnalogLib](ics55_ecos_analoglib/README.md) 提供 12 个参数化基础单元、SPICE 和 Xschem 视图、直流表征与 gm/Id 尺寸初选。先查[单元目录](ics55_ecos_analoglib/views/cells.json)，再用[五管 OTA 组合示例](ics55_ecos_analoglib/ota_demo.cir)了解连接方式。基础库还提供组合网表、参数化版图和 RC 提取工具。完整应用见 [Bandgap 设计与验证](ics55_ecos_bgr/README.md)。
@@ -48,7 +65,7 @@ make check
 
 ## 许可证
 
-主库、AnalogLib、BGR、VREF、IREF、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+主库、Validation、AnalogLib、BGR、VREF、IREF、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
 
 ## 新增与升级 IP
 
