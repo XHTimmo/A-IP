@@ -13,10 +13,10 @@
 
 在主仓库根目录执行 `make list` 查看提交。行首 `-` 表示未初始化，`+` 表示当前提交与索引不一致。新克隆用 `make init` 检出固定版本。已有开发分支时先检查本地状态，`make init` 可能切换子模块的 HEAD。
 
-主库和 POR 为 GitHub 私有仓库。请使用有权读取两个仓库的 SSH 密钥。TouchKey 沿用原 GitHub SSH 地址。首次下载可直接递归克隆。
+三个仓库均公开。两个子模块使用相对地址，可以通过 HTTPS 匿名递归克隆。
 
 ```sh
-git clone --recurse-submodules git@github.com:XHTimmo/A-IP.git
+git clone --recurse-submodules https://github.com/XHTimmo/A-IP.git
 cd A-IP
 make check
 ```
@@ -25,9 +25,13 @@ make check
 - `make test` 在当前工作树逐个运行数字回归，需要 GNU Make、Python 3.10+、Icarus Verilog、Yosys 和 C11 编译器。可单独运行 `make -C ics55_ecos_por test`。
 - 模拟和物理验证按各工程 `local.mk.example` 配置本地依赖。数字回归无法证明模拟指标、版图或签核结果。
 
+## 许可证
+
+主库、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+
 ## 新增与升级 IP
 
-新工程使用 `ics55_ecos_<名称>` 作为根目录名，提供 `README.md`、交付范围说明和 `make test`。在 README 中写明端口、电源域、性能指标、验证条件、证据位置和未通过项。
+新工程使用 `ics55_ecos_<名称>` 作为根目录名，原创内容沿用 Apache-2.0，提供 `LICENSE`、`README.md`、交付范围说明和 `make test`。源码包中一并收录 `LICENSE`。在 README 中写明端口、电源域、性能指标、验证条件、证据位置和未通过项。
 
 ```sh
 git submodule add <仓库URL> ics55_ecos_<名称>

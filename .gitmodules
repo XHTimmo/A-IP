@@ -3,4 +3,4 @@
 	url = ../ics55_ecos_por.git
 [submodule "ics55_ecos_touchkey"]
 	path = ics55_ecos_touchkey
-	url = git@github.com:XHTimmo/ics55_ecos_touchkey.git
+	url = ../ics55_ecos_touchkey.git
