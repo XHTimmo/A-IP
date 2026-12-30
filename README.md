@@ -13,7 +13,13 @@
 
 在主仓库根目录执行 `make list` 查看提交。行首 `-` 表示未初始化，`+` 表示当前提交与索引不一致。新克隆用 `make init` 检出固定版本。已有开发分支时先检查本地状态，`make init` 可能切换子模块的 HEAD。
 
-**远端配置**　POR 当前仅在本机建仓。`.gitmodules` 约定其远端为与主仓库同级的 `../ics55_ecos_por.git`。跨机器克隆前需把 POR 固定提交发布到可访问的仓库，若地址不同用 `git submodule set-url ics55_ecos_por <URL>` 更新并提交。TouchKey 沿用原 GitHub SSH 地址。
+主库和 POR 为 GitHub 私有仓库。请使用有权读取两个仓库的 SSH 密钥。TouchKey 沿用原 GitHub SSH 地址。首次下载可直接递归克隆。
+
+```sh
+git clone --recurse-submodules git@github.com:XHTimmo/A-IP.git
+cd A-IP
+make check
+```
 
 - `make check` 核对子模块的 HEAD 和主仓库索引，列出本地改动。允许存在开发中的文件。
 - `make test` 在当前工作树逐个运行数字回归，需要 GNU Make、Python 3.10+、Icarus Verilog、Yosys 和 C11 编译器。可单独运行 `make -C ics55_ecos_por test`。
