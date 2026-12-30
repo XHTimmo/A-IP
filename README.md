@@ -8,7 +8,7 @@
 
 ## 模拟基础单元库
 
-[ICS55 AnalogLib](ics55_ecos_analoglib/README.md) 提供 12 个参数化基础单元、SPICE 和 Xschem 视图、直流表征与 gm/Id 尺寸初选。先查[单元目录](ics55_ecos_analoglib/views/cells.json)，再用[五管 OTA 组合示例](ics55_ecos_analoglib/ota_demo.cir)了解连接方式。基础单元按库管理，完整 Bandgap 等功能 IP 独立建仓。
+[ICS55 AnalogLib](ics55_ecos_analoglib/README.md) 提供 12 个参数化基础单元、SPICE 和 Xschem 视图、直流表征与 gm/Id 尺寸初选。先查[单元目录](ics55_ecos_analoglib/views/cells.json)，再用[五管 OTA 组合示例](ics55_ecos_analoglib/ota_demo.cir)了解连接方式。基础库还提供组合网表、参数化版图和 RC 提取工具。完整应用见 [Bandgap 设计与验证](ics55_ecos_bgr/README.md)。
 
 ```sh
 make -C ics55_ecos_analoglib test
@@ -20,10 +20,11 @@ make -C ics55_ecos_analoglib verify
 
 | 工程 | 用途与接口 | 当前评估边界 |
 | --- | --- | --- |
+| [Bandgap](ics55_ecos_bgr/README.md) | 3.0–3.6 V 供电，1.2 V 常开参考源，5 bit 静态修调 | 0.1.0 工程版，已做五角后仿。上电需保护后级，9 条 PNP ERC 待复核 |
 | [POR/BOR](ics55_ecos_por/README.md) | 1.2 V Core 和 3.3 V IO 双电源监测，低有效复位，可选同步释放 | P2 工程预览，快速欠压测试有越界样本 |
 | [TouchKey](ics55_ecos_touchkey/README.md) | 单通道电容触摸，双档充电计时，32 位 APB | B7 工程预览，带 PAD 版本仍有 DRC 和 LVS 问题 |
 
-两项均未完成流片签核。使用与分发范围见 [POR 声明](ics55_ecos_por/NOTICE.md) 和 [TouchKey 声明](ics55_ecos_touchkey/NOTICE.md)。
+以上工程均未完成流片签核。使用与分发范围见 [BGR 声明](ics55_ecos_bgr/NOTICE.md)、[POR 声明](ics55_ecos_por/NOTICE.md) 和 [TouchKey 声明](ics55_ecos_touchkey/NOTICE.md)。
 
 ## 使用
 
@@ -43,7 +44,7 @@ make check
 
 ## 许可证
 
-主库、AnalogLib、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+主库、AnalogLib、BGR、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
 
 ## 新增与升级 IP
 

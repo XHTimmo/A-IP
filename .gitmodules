@@ -7,3 +7,6 @@
 [submodule "ics55_ecos_analoglib"]
 	path = ics55_ecos_analoglib
 	url = ../ics55_ecos_analoglib.git
+[submodule "ics55_ecos_bgr"]
+	path = ics55_ecos_bgr
+	url = ../ics55_ecos_bgr.git
