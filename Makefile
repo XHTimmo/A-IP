@@ -29,7 +29,8 @@ endif
 .PHONY: validation-test smoke validate regression replay audit dashboard gate mutation-test qualify history pmu-test pmu-audit pmu-gate
 pmu-test:
 	$(MAKE) -C ics55_pmu test
-pmu-audit pmu-gate:
+.PHONY: island-audit island-gate
+pmu-audit pmu-gate island-audit island-gate:
 	$(MAKE) -C $(VALIDATION) $@
 validation-test:
 	$(MAKE) -C $(VALIDATION) test

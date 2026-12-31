@@ -27,12 +27,13 @@ make gate                      # 缺证据或仍有阻断项时返回非零
 
 ## 电源管理子系统
 
-[ICS55 PMU](ics55_pmu/README.md) 在常开域启动 BGR、VREF、PVD 和 LDO，联合 POR 及快欠压检测器控制复位与隔离。支持 RUN、SLEEP、STOP、STANDBY。已检查 [7 个 RTL 与 ngspice 反馈场景](ics55_pmu/reports/cosim.csv)，包括预偏置、过载、非单调上电和掉电重启。需要独立 AON 监控、时钟、跨域接口及大栅极驱动。新增电路未完成物理签核，[系统放行仍阻断](ics55_validation/reports/pmu.json)。
+[ICS55 PMU 0.2.0](ics55_pmu/HARDWARE.md) 使用片内 AON 监控、LSI 时钟、电平转换和栅极驱动，从 AVDD 启动 BGR、VREF、PVD、LDO 和 POR，支持 RUN、SLEEP、STOP、STANDBY。已检查 [17 组 RTL 在线闭环](ics55_pmu/reports/island.csv)、[17 组 9T 功能网表在线闭环](ics55_pmu/reports/mapped.csv)及[五角宏提取冷启动](ics55_pmu/reports/island_pex.csv)。另有 [TT 全晶体管冷启动](ics55_pmu/reports/cdl_boot.json)，仅 AVDD 激励，699.41 µs 释放复位。仍需片外分压和储能网络，启动浪涌、VAON 下冲及顶层物理实现未签核，[系统放行仍阻断](ics55_validation/reports/island.json)。
 
 ```sh
 make pmu-test   # 无 PDK，运行 RTL 和综合后回放
-make pmu-audit  # 需要本地 PMU 原始仿真记录
-make pmu-gate   # 存在系统阻断时返回非零
+make island-audit  # 自主启动版，需本地原始仿真证据
+make island-gate   # 存在系统阻断时返回非零
+make pmu-audit     # 兼容 0.1.0 外接常开域迭代测试
 ```
 
 ## 模拟基础单元库
@@ -49,6 +50,8 @@ make -C ics55_analoglib verify
 
 | 工程 | 用途与接口 | 当前评估边界 |
 | --- | --- | --- |
+| [LSI](ics55_lsi/README.md) | 自启动慢时钟，3.0–3.6 V，50 fF 测试负载 | 0.1.0，频率 29.38–52.96 kHz，未达到低功耗目标 |
+| [AON](ics55_aon/README.md) | 常开监控和独立缓冲供电启动支路 | 0.1.0，监控宏已做五角后仿，12 条 ERC 待复核，启动支路为原理图级 |
 | [Bandgap](ics55_bgr/README.md) | 3.0–3.6 V 供电，1.2 V 常开参考源，5 bit 静态修调 | 0.1.0 工程版，已做五角后仿。上电需保护后级，9 条 PNP ERC 待复核 |
 | [VREF](ics55_vref/README.md) | 1.2 V 参考缓冲，外部使能，0–50 µA 负载测试 | 0.1.0 工程版，已测 2/10 pF，待验证 ADC 采样电容 |
 | [IREF](ics55_iref/README.md) | 10 µA 高侧电流源，独立 5 bit 修调 | 0.1.0 工程版，使能瞬间可达 21.41 µA |
@@ -59,7 +62,7 @@ make -C ics55_analoglib verify
 | [POR/BOR](ics55_por/README.md) | 1.2 V Core 和 3.3 V IO 双电源监测，低有效复位，可选同步释放 | P2 工程预览，快速欠压测试有越界样本 |
 | [TouchKey](ics55_touchkey/README.md) | 单通道电容触摸，双档充电计时，32 位 APB | B7 工程预览，带 PAD 版本仍有 DRC 和 LVS 问题 |
 
-以上工程均未完成流片签核。使用与分发范围见 [BGR 声明](ics55_bgr/NOTICE.md)、[VREF 声明](ics55_vref/NOTICE.md)、[IREF 声明](ics55_iref/NOTICE.md)、[OTA 声明](ics55_ota/NOTICE.md)、[LDO 声明](ics55_ldo/NOTICE.md)、[CMP 声明](ics55_cmp/NOTICE.md)、[PVD 声明](ics55_pvd/NOTICE.md)、[POR 声明](ics55_por/NOTICE.md) 和 [TouchKey 声明](ics55_touchkey/NOTICE.md)。
+以上工程均未完成流片签核。使用与分发范围见 [LSI 声明](ics55_lsi/NOTICE.md)、[AON 声明](ics55_aon/NOTICE.md)、[BGR 声明](ics55_bgr/NOTICE.md)、[VREF 声明](ics55_vref/NOTICE.md)、[IREF 声明](ics55_iref/NOTICE.md)、[OTA 声明](ics55_ota/NOTICE.md)、[LDO 声明](ics55_ldo/NOTICE.md)、[CMP 声明](ics55_cmp/NOTICE.md)、[PVD 声明](ics55_pvd/NOTICE.md)、[POR 声明](ics55_por/NOTICE.md) 和 [TouchKey 声明](ics55_touchkey/NOTICE.md)。
 
 ## 使用
 
@@ -79,7 +82,7 @@ make check
 
 ## 许可证
 
-主库、Validation、AnalogLib、PMU、BGR、VREF、IREF、OTA、LDO、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
+主库、Validation、AnalogLib、PMU、LSI、AON、BGR、VREF、IREF、OTA、LDO、CMP、PVD、POR/BOR 和 TouchKey 公开发布的原创内容统一采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖适用各自的许可条款。授权不涵盖内部验证包、外部 PDK 和商业工具。
 
 ## 新增与升级 IP
 

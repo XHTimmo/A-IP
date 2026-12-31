@@ -34,3 +34,9 @@
 [submodule "ics55_pmu"]
 	path = ics55_pmu
 	url = ../ics55_pmu.git
+[submodule "ics55_lsi"]
+	path = ics55_lsi
+	url = ../ics55_lsi.git
+[submodule "ics55_aon"]
+	path = ics55_aon
+	url = ../ics55_aon.git
